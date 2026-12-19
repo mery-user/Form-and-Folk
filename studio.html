@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#253f34" />
+    <title>Form &amp; Folk — Atelier de conception</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23253f34'/%3E%3Cpath d='m6 13 10-6 10 6-10 6zM6 18l10 6 10-6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/studio.css" />
+    <link rel="stylesheet" href="./src/market.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="bar-inner">
+        <div class="identity">
+          <span class="brand-icon" data-icon="brand"></span>Form &amp; Folk
+        </div>
+        <nav aria-label="Navigation principale">
+          <button class="nav-active" id="atelier">
+            <i data-icon="layout"></i>Atelier</button
+          ><button id="artisans">Artisans</button><button id="projects"><i data-icon="folder"></i>Mes projets</button>
+        </nav>
+        <div class="actions">
+          <button class="btn" id="save">
+            <i data-icon="save"></i>Enregistrer</button
+          ><button class="btn primary" id="print">
+            <i data-icon="printer"></i>Imprimer
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="studio-title">
+        <div>
+          <div class="crumb">Atelier <span>/</span> Conception</div>
+          <h1>Studio mobilier</h1>
+        </div>
+        <div class="start-actions">
+          <button class="btn primary" id="free-start">
+            <span aria-hidden="true">＋</span> Partir de zéro</button
+          ><button class="btn guide-btn" id="guide">
+            <i data-icon="spark"></i>Partir de mon idée
+          </button>
+        </div>
+      </div>
+      <div
+        class="templates"
+        id="templates"
+        role="group"
+        aria-label="Modèles de départ"
+      ></div>
+      <div class="workspace">
+        <section class="config card">
+          <div class="editor-tabs" role="group" aria-label="Réglages du meuble">
+            <button data-panel="compose" aria-pressed="true">Composition</button
+            ><button data-panel="materials" aria-pressed="false">
+              Matières</button
+            ><button data-panel="sizes" aria-pressed="false">Mesures</button>
+          </div>
+          <div class="config-body">
+            <div id="free-editor" class="editor-panel" hidden>
+              <div class="section-label">Ajouter une pièce</div>
+              <div id="piece-palette" class="piece-palette"></div>
+              <section id="piece-detail" hidden>
+                <hr />
+                <div class="section-label">
+                  <label for="piece-select">Pièce active</label
+                  ><select id="piece-select"></select>
+                </div>
+                <label class="piece-name"
+                  >Nom<input id="piece-name" maxlength="80"
+                /></label>
+                <div class="section-label">Dimensions <small>mm</small></div>
+                <div id="piece-dims" class="dimensions"></div>
+                <div class="section-label">Position <small>mm</small></div>
+                <div id="piece-coords" class="dimensions"></div>
+                <div class="setting">
+                  <label for="piece-finish">Finition</label
+                  ><select id="piece-finish"></select>
+                </div>
+                <div class="piece-tools">
+                  <button id="turn-flat">Pivoter à plat</button
+                  ><button id="turn-up">Basculer</button
+                  ><button id="piece-copy">Dupliquer</button
+                  ><button id="piece-remove">Retirer</button>
+                </div>
+                <p id="intersection" class="control-help" role="status"></p>
+                <div id="supports" hidden>
+                  <hr />
+                  <div class="section-label">Supports sous cette pièce</div>
+                  <label class="setting"
+                    >Hauteur (mm)<input
+                      type="number"
+                      id="support-height"
+                      value="720"
+                      min="1"
+                      max="4000"
+                      required
+                  /></label>
+                  <div class="piece-tools">
+                    <button id="four-legs">Ajouter 4 pieds</button
+                    ><button id="two-sides">Ajouter 2 joues</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div id="compose" class="editor-panel">
+              <div class="section-label">Organisation du meuble</div>
+              <div class="setting">
+                <label for="columns">Colonnes</label
+                ><select id="columns">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select>
+              </div>
+              <div class="setting">
+                <label for="shelves">Tablettes intérieures</label>
+                <div class="stepper">
+                  <button id="minus" aria-label="Retirer une tablette">−</button
+                  ><input
+                    id="shelves"
+                    aria-label="Nombre de tablettes"
+                    type="number"
+                    min="0"
+                    max="15"
+                    required
+                  /><button id="plus" aria-label="Ajouter une tablette">
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <hr />
+              <div class="section-label">
+                <label for="active-cell">Modifier une case</label
+                ><select id="active-cell"></select>
+              </div>
+              <p class="control-help">
+                Cliquez sur une case du meuble ou choisissez son repère.
+              </p>
+              <div id="layout-choices" class="choices"></div>
+              <div id="front-controls">
+                <div class="section-label">Teinte de façade</div>
+                <div id="finishes" class="paints"></div>
+                <div class="setting">
+                  <label for="handle">Poignée</label
+                  ><select id="handle"></select>
+                </div>
+              </div>
+            </div>
+            <div id="sizes" class="editor-panel" hidden>
+              <div class="section-label">
+                <span>Dimensions extérieures</span><small>mm</small>
+              </div>
+              <div class="dimensions">
+                <label
+                  >Largeur<input
+                    type="number"
+                    id="width"
+                    min="100"
+                    max="4000"
+                    step="1"
+                    required
+                /></label>
+                <label
+                  >Hauteur<input
+                    type="number"
+                    id="height"
+                    min="100"
+                    max="4000"
+                    step="1"
+                    required
+                /></label>
+                <label
+                  >Profondeur<input
+                    type="number"
+                    id="depth"
+                    min="80"
+                    max="1200"
+                    step="1"
+                    required
+                /></label>
+              </div>
+              <hr />
+              <div class="setting">
+                <label for="thickness">Épaisseur du panneau</label
+                ><select id="thickness"></select>
+              </div>
+              <div class="setting">
+                <label for="feet">Hauteur des pieds</label
+                ><select id="feet">
+                  <option value="0">Sans pieds</option>
+                  <option value="80">80 mm</option>
+                  <option value="100">100 mm</option>
+                  <option value="140">140 mm</option>
+                </select>
+              </div>
+              <p class="control-help">
+                Hauteur totale avec pieds. Profondeur du caisson hors poignées.
+              </p>
+            </div>
+            <div id="materials" class="editor-panel" hidden>
+              <div class="section-label">Essence de bois</div>
+              <div
+                id="woods"
+                class="woods"
+                role="group"
+                aria-label="Essence de bois"
+              ></div>
+              <hr />
+              <div class="section-label">Photo d’inspiration</div>
+              <p class="control-help">
+                Gardez une photo de votre pièce ou d’un meuble comme référence.
+              </p>
+              <figure id="reference" hidden>
+                <img
+                  id="reference-image"
+                  alt="Votre référence de conception"
+                /><button
+                  id="remove-photo"
+                  type="button"
+                  aria-label="Retirer la photo"
+                >
+                  ×
+                </button>
+              </figure>
+              <label class="upload-btn"
+                >Choisir une photo<input
+                  id="photo"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+              /></label>
+            </div>
+            <p class="error" id="error" role="alert" hidden></p>
+          </div>
+          <div class="summary">
+            <span class="summary-icon"><i data-icon="layers"></i></span>
+            <div>
+              <small>Surface de panneaux</small><strong id="area"></strong>
+            </div>
+          </div>
+        </section>
+        <section class="preview card" aria-label="Aperçu du meuble">
+          <div class="preview-head">
+            <div class="preview-title">
+              <h2 id="project-title">Buffet Nuance</h2>
+              <span class="status" id="status">Brouillon</span>
+            </div>
+            <div class="segmented">
+              <button id="view-3d" aria-pressed="true">3D</button
+              ><button id="view-front" aria-pressed="false">Face</button
+              ><button id="room" title="Placer ce meuble sur une photo">
+                Dans ma pièce
+              </button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas
+              id="canvas"
+              tabindex="0"
+              aria-label="Modèle du meuble. Cliquez sur une case pour la modifier. Utilisez les flèches pour pivoter."
+            ></canvas>
+            <div id="empty-scene" hidden>
+              <strong>Votre établi est vide</strong>
+              <p>Commencez par une pièce, puis assemblez les suivantes.</p>
+              <button class="btn primary" id="first-piece">
+                ＋ Ajouter un plateau
+              </button>
+            </div>
+            <button id="move-tool" class="btn" aria-pressed="false" hidden>
+              Déplacer une pièce
+            </button>
+            <div class="stage-tag">
+              <button
+                id="undo"
+                class="history"
+                title="Annuler la modification"
+                aria-label="Annuler la modification"
+              >
+                ↶</button
+              ><button
+                id="redo"
+                class="history"
+                title="Rétablir la modification"
+                aria-label="Rétablir la modification"
+              >
+                ↷
+              </button>
+              <b></b><span id="view-label">Perspective</span>
+            </div>
+            <button
+              class="dim-toggle"
+              id="dimensions-toggle"
+              title="Afficher ou masquer les cotes"
+              aria-pressed="true"
+            >
+              <i data-icon="ruler"></i>Cotes
+            </button>
+            <div class="canvas-tools">
+              <button id="zoom-out" title="Réduire" aria-label="Réduire">
+                −</button
+              ><span id="zoom">100 %</span
+              ><button id="zoom-in" title="Agrandir" aria-label="Agrandir">
+                +</button
+              ><em></em
+              ><button
+                id="reset"
+                title="Réinitialiser la vue"
+                aria-label="Réinitialiser la vue"
+              >
+                <i data-icon="reset"></i>
+              </button>
+            </div>
+          </div>
+          <div class="preview-foot">
+            <span
+              ><i data-icon="orbit"></i
+              ><span id="gesture">Glisser pour pivoter</span></span
+            ><span id="measure"></span>
+          </div>
+        </section>
+      </div>
+      <section class="cut card">
+        <header>
+          <div class="cut-heading">
+            <span class="sheet-icon"><i data-icon="list"></i></span>
+            <div>
+              <h2>Fiche de débit</h2>
+              <p>Pièces à découper pour ce meuble</p>
+            </div>
+          </div>
+          <span class="count" id="count"></span>
+        </header>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Repère</th>
+                <th>Pièce</th>
+                <th>Qté</th>
+                <th>Longueur</th>
+                <th>Largeur</th>
+                <th>Épaisseur</th>
+                <th>Finition</th>
+              </tr>
+            </thead>
+            <tbody id="parts"></tbody>
+          </table>
+        </div>
+        <div id="hardware-summary"></div>
+        <div class="table-foot">
+          <i data-icon="ruler"></i>Dimensions finies en millimètres, hors trait
+          de scie.
+        </div>
+      </section>
+      <div class="print-info" id="print-info"></div>
+    </main>
+    <dialog id="modal">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" id="close" aria-label="Fermer">×</button>
+      </div>
+      <div id="modal-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

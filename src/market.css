@@ -1,0 +1,17 @@
+dialog.market-dialog { width: min(800px, 95vw); max-width: 95vw; }
+.market { display: grid; gap: 16px; padding-block: 3px 12px; }
+.market h3, .market h4 { margin: 0; }
+.market-intro, .market-filters { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.market-intro { justify-content: space-between; }
+.market-intro p { flex: 1 1 260px; line-height: 1.5; }
+.market-note, .maker-card small, .market-form small { color: var(--muted); }
+.market-field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.market-filters .market-field { flex: 1 1 180px; }
+.market-field select, .market-field input, .market-field textarea { width: 100%; font: inherit; font-weight: 400; padding: 9px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; background: white; }
+.maker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 12px; }
+.maker-card, .order-row { padding: 17px; display: grid; align-content: start; gap: 10px; border: 1px solid var(--line); border-radius: 10px; background: #faf9f4; }
+.maker-card h3, .order-row h4 { font: 24px Georgia, serif; }
+.maker-card p { line-height: 1.45; }
+.maker-card span { font-size: 12px; color: #73582f; }
+.market .btn { justify-self: start; }
+.market-form { display: grid; gap: 13px; }
